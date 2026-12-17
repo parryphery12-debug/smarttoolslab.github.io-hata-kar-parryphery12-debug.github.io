@@ -1,0 +1,24 @@
+{
+  "name": "Your Name",
+  "bio": "Developer | Creator\nAll my important links in one place",
+  "avatar": "https://github.com/YOUR-GITHUB-USERNAME.png",
+  "footer": "",
+  "socials": [
+    { "type": "github", "url": "https://github.com/YOUR-GITHUB-USERNAME" },
+    { "type": "instagram", "url": "https://instagram.com/yourname" },
+    { "type": "youtube", "url": "https://youtube.com/@yourname" },
+    { "type": "whatsapp", "url": "https://wa.me/923001234567" }
+  ],
+  "links": [
+    { "title": "My Website", "url": "https://example.com", "description": "Portfolio and projects", "group": "Main" },
+    { "title": "My YouTube Channel", "url": "https://youtube.com/@yourname", "group": "Main" },
+    { "title": "Download My CV", "url": "https://example.com/cv.pdf", "icon": "📄", "group": "Main" },
+
+    { "title": "GitHub", "url": "https://github.com/YOUR-GITHUB-USERNAME", "group": "Social" },
+    { "title": "Instagram", "url": "https://instagram.com/yourname", "group": "Social" },
+    { "title": "Facebook Page", "url": "https://facebook.com/yourpage", "group": "Social" },
+
+    { "title": "Contact on WhatsApp", "url": "https://wa.me/923001234567", "icon": "💬", "group": "Contact" },
+    { "title": "Email Me", "url": "mailto:you@example.com", "icon": "✉️", "group": "Contact" }
+  ]
+}

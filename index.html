@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links</title>
+<meta name="description" content="All my links in one place">
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --text: #14161a; --muted: #6b7280;
+    --border: #e3e5ea; --accent: #4f46e5; --hover: #eef0ff;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1115; --card: #181b21; --text: #f1f2f4; --muted: #9aa1ad;
+    --border: #272b33; --accent: #8b87ff; --hover: #20243a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: 40px 16px 64px; transition: background .2s, color .2s;
+  }
+  .wrap { width: 100%; max-width: 560px; }
+  .theme-btn {
+    position: fixed; top: 14px; right: 14px; width: 40px; height: 40px;
+    border-radius: 50%; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 18px; cursor: pointer;
+  }
+  header { text-align: center; margin-bottom: 24px; }
+  #avatar {
+    width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--card); box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    background: var(--border);
+  }
+  h1 { font-size: 22px; margin-top: 12px; }
+  #bio { color: var(--muted); margin-top: 6px; font-size: 15px; line-height: 1.5; white-space: pre-line; }
+  #socials { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+  #socials a {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--border); display: grid; place-items: center;
+    transition: transform .15s;
+  }
+  #socials a:hover { transform: translateY(-2px); }
+  #socials img { width: 20px; height: 20px; }
+  #search {
+    width: 100%; padding: 12px 16px; border-radius: 12px; font-size: 15px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    margin-bottom: 18px; outline: none; display: none;
+  }
+  #search:focus { border-color: var(--accent); }
+  .group { margin: 22px 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .link {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+    margin-bottom: 10px; border-radius: 14px; text-decoration: none; color: var(--text);
+    background: var(--card); border: 1px solid var(--border);
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .link:hover { transform: translateY(-2px); background: var(--hover); border-color: var(--accent); }
+  .link .ico { width: 28px; height: 28px; border-radius: 6px; flex: none; display: grid; place-items: center; font-size: 22px; }
+  .link .ico img { width: 28px; height: 28px; border-radius: 6px; }
+  .link .txt { flex: 1; min-width: 0; }
+  .link .t { font-weight: 600; font-size: 16px; }
+  .link .d { font-size: 13px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .link .arrow { color: var(--muted); }
+  #empty { text-align: center; color: var(--muted); padding: 24px 0; display: none; }
+  footer { text-align: center; margin-top: 36px; font-size: 12px; color: var(--muted); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌓</button>
+<div class="wrap">
+  <header>
+    <img id="avatar" alt="" hidden>
+    <h1 id="name"></h1>
+    <p id="bio"></p>
+    <div id="socials"></div>
+  </header>
+  <input id="search" type="search" placeholder="Search links…">
+  <main id="links"></main>
+  <p id="empty">No links found.</p>
+  <footer id="footer"></footer>
+</div>
+
+<script>
+(function () {
+  // ---- Theme ----
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").onclick = function () {
+    theme = theme === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+  };
+
+  // ---- Helpers ----
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  function favicon(u) { return "https://www.google.com/s2/favicons?sz=64&domain=" + encodeURIComponent(host(u)); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function safeUrl(u) { return /^(https?:|mailto:|tel:)/i.test(u) ? u : "#"; }
+
+  var data, all = [];
+
+  function render(filter) {
+    var box = document.getElementById("links");
+    box.innerHTML = "";
+    var q = (filter || "").toLowerCase().trim();
+    var lastGroup = null, shown = 0;
+
+    all.forEach(function (l) {
+      var hay = ((l.title || "") + " " + (l.description || "") + " " + (l.group || "") + " " + l.url).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      shown++;
+      if (l.group && l.group !== lastGroup) { box.appendChild(el("div", "group", l.group)); lastGroup = l.group; }
+
+      var a = el("a", "link");
+      a.href = safeUrl(l.url);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      var ico = el("div", "ico");
+      if (l.icon) { ico.textContent = l.icon; }
+      else { var im = el("img"); im.src = favicon(l.url); im.alt = ""; im.loading = "lazy"; ico.appendChild(im); }
+      a.appendChild(ico);
+
+      var txt = el("div", "txt");
+      txt.appendChild(el("div", "t", l.title || host(l.url)));
+      var d = l.description || host(l.url);
+      if (d) txt.appendChild(el("div", "d", d));
+      a.appendChild(txt);
+      a.appendChild(el("div", "arrow", "↗"));
+      box.appendChild(a);
+    });
+    document.getElementById("empty").style.display = shown ? "none" : "block";
+  }
+
+  fetch("links.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      data = d;
+      document.title = d.name ? d.name + " | Links" : "Links";
+      document.getElementById("name").textContent = d.name || "";
+      document.getElementById("bio").textContent = d.bio || "";
+      if (d.avatar) { var av = document.getElementById("avatar"); av.src = d.avatar; av.hidden = false; }
+
+      // Social icons (uses simple-icons CDN; name = e.g. github, instagram, youtube, x, tiktok, whatsapp)
+      var s = document.getElementById("socials");
+      (d.socials || []).forEach(function (so) {
+        var a = el("a"); a.href = safeUrl(so.url); a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.title = so.type;
+        var im = el("img");
+        im.src = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/" + encodeURIComponent(so.type) + ".svg";
+        im.alt = so.type;
+        if (theme === "dark") im.style.filter = "invert(1)";
+        a.appendChild(im); s.appendChild(a);
+      });
+
+      all = (d.links || []).filter(function (l) { return !l.hidden; });
+      var search = document.getElementById("search");
+      if (all.length > 8) { search.style.display = "block"; search.oninput = function () { render(search.value); }; }
+      render();
+
+      if (d.footer !== false) {
+        document.getElementById("footer").textContent = d.footer || "";
+      }
+    })
+    .catch(function () {
+      document.getElementById("name").textContent = "Could not load links.json";
+    });
+})();
+</script>
+</body>
+</html>
