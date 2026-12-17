@@ -1,24 +1,14 @@
 {
-  "name": "Your Name",
-  "bio": "Developer | Creator\nAll my important links in one place",
-  "avatar": "https://github.com/YOUR-GITHUB-USERNAME.png",
+  "name": "Smart Tools Lab",
+  "bio": "Free online tools\nAll my important links",
+  "avatar": "https://github.com/parryphery12-debug.png",
   "footer": "",
   "socials": [
-    { "type": "github", "url": "https://github.com/YOUR-GITHUB-USERNAME" },
-    { "type": "instagram", "url": "https://instagram.com/yourname" },
-    { "type": "youtube", "url": "https://youtube.com/@yourname" },
-    { "type": "whatsapp", "url": "https://wa.me/923001234567" }
+    { "type": "github", "url": "https://github.com/parryphery12-debug" }
   ],
   "links": [
-    { "title": "My Website", "url": "https://example.com", "description": "Portfolio and projects", "group": "Main" },
-    { "title": "My YouTube Channel", "url": "https://youtube.com/@yourname", "group": "Main" },
-    { "title": "Download My CV", "url": "https://example.com/cv.pdf", "icon": "📄", "group": "Main" },
-
-    { "title": "GitHub", "url": "https://github.com/YOUR-GITHUB-USERNAME", "group": "Social" },
-    { "title": "Instagram", "url": "https://instagram.com/yourname", "group": "Social" },
-    { "title": "Facebook Page", "url": "https://facebook.com/yourpage", "group": "Social" },
-
-    { "title": "Contact on WhatsApp", "url": "https://wa.me/923001234567", "icon": "💬", "group": "Contact" },
-    { "title": "Email Me", "url": "mailto:you@example.com", "icon": "✉️", "group": "Contact" }
+    { "title": "BuzzFarmsAI Extreme DFY", "url": "https://jvz9.com/c/3667085/456915", "description": "Kuch likhna ho to", "group": "Main" },
+    { "title": "BuzzFarmsAI Extreme Bundle", "url": "https://jvz9.com/c/3667085/456911", "group": "Main" },
+    { "title": "WhatsApp", "url": "https://wa.me/923208637230", "icon": "💬", "group": "Contact" }
   ]
 }
