@@ -152,7 +152,7 @@
       document.getElementById("bio").textContent = d.bio || "";
       if (d.avatar) { var av = document.getElementById("avatar"); av.src = d.avatar; av.hidden = false; }
 
-      // Social icons (uses simple-icons CDN; name = e.g. github, instagram, youtube, x, tiktok, whatsapp)
+      // Social icons (simple-icons CDN; type = github, instagram, youtube, x, tiktok, whatsapp ...)
       var s = document.getElementById("socials");
       (d.socials || []).forEach(function (so) {
         var a = el("a"); a.href = safeUrl(so.url); a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -164,7 +164,8 @@
         a.appendChild(im); s.appendChild(a);
       });
 
-      all = (d.links || []).filter(function (l) { return !l.hidden; });
+      // Khali slots (title/url khali) page par nahi dikhte
+      all = (d.links || []).filter(function (l) { return !l.hidden && l.url && l.url.trim() !== ""; });
       var search = document.getElementById("search");
       if (all.length > 8) { search.style.display = "block"; search.oninput = function () { render(search.value); }; }
       render();
